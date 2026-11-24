@@ -1,0 +1,5 @@
+# macOS folder settings
+.DS_Store
+
+# raw data from Kaggle, too large for Git
+data/raw/

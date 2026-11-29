@@ -19,6 +19,8 @@ Exact versions are listed in [`requirements.txt`](requirements.txt).
 
 ## Setup
 
+You need Python 3.12 or newer. On a Mac, the command may be `python3` instead of `python`.
+
 ```bash
 git clone https://github.com/maryambayan/rate-my-recipe.git
 cd rate-my-recipe

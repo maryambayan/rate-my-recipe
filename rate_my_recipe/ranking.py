@@ -27,8 +27,7 @@ def wilson_score(n_good, n_total, z=1.96):
     p = n_good / n_total
     # more reviews give a smaller uncertainty
     uncertainty = np.sqrt((p * (1 - p) + z**2 / (4 * n_total)) / n_total)
-    score = (p + z**2 / (2 * n_total) - z * uncertainty) / (1 + z**2 / n_total)
-    return score
+    return (p + z**2 / (2 * n_total) - z * uncertainty) / (1 + z**2 / n_total)
 
 
 def bayesian_avg(n_reviews, avg_rating, site_avg, c):

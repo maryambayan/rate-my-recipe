@@ -50,6 +50,34 @@ def add_column(recipe_stats, recipes, column):
     return recipe_stats.merge(extra, on="recipe_id", how="left", validate="one_to_one")
 
 
+def perfect_share_by_reviews(recipe_stats):
+    """
+    Number of recipes and share with a perfect average for four review-count groups.
+
+    Parameters
+    ----------
+    recipe_stats : pandas.DataFrame
+        One row per recipe, with n_reviews and avg_rating columns.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per review-count group, with n_recipes and perfect_share.
+    """
+    # work on a copy, so the table outside the function does not change
+    recipe_stats = recipe_stats.copy()
+    recipe_stats["review_group"] = pd.cut(
+        recipe_stats["n_reviews"],
+        bins=[0, 1, 10, 100, recipe_stats["n_reviews"].max()],  # upper edge included
+        labels=["1", "2 to 10", "11 to 100", "More than 100"],
+    )
+    recipe_stats["perfect"] = recipe_stats["avg_rating"] == 5
+    return recipe_stats.groupby("review_group").agg(
+        n_recipes=("perfect", "count"),
+        perfect_share=("perfect", "mean"),
+    )
+
+
 def add_good_bad(recipe_stats, reviews):
     """
     Add the number of good (4 and 5 stars) and bad (1 and 2 stars) reviews.

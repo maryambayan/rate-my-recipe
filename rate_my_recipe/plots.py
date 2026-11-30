@@ -26,7 +26,8 @@ def bar_chart(labels, heights, title, xlabel="", ylabel=""):
         The chart.
     """
     fig, ax = plt.subplots()
-    ax.bar(labels, heights)
+    bars = ax.bar(labels, heights)
+    ax.bar_label(bars)
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
     ax.set_title(title)

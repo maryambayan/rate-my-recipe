@@ -4,6 +4,8 @@ Charts of the results.
 
 import matplotlib.pyplot as plt
 
+MAIN_COLOR = "#7A88C0"
+
 
 def bar_chart(labels, heights, title, xlabel="", ylabel=""):
     """
@@ -26,8 +28,10 @@ def bar_chart(labels, heights, title, xlabel="", ylabel=""):
         The chart.
     """
     fig, ax = plt.subplots()
-    bars = ax.bar(labels, heights)
+    bars = ax.bar(labels, heights, color=MAIN_COLOR)
     ax.bar_label(bars)
+    # the top and right lines of the frame carry no information
+    ax.spines[["top", "right"]].set_visible(False)
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
     ax.set_title(title)

@@ -11,17 +11,17 @@ def wilson_score(n_good, n_total, z=1.96):
 
     Parameters
     ----------
-    n_good : int or pandas.Series
-        Number of good reviews.
-    n_total : int or pandas.Series
-        Number of good and bad reviews.
+    n_good : pandas.Series
+        Number of good reviews of each recipe.
+    n_total : pandas.Series
+        Number of good and bad reviews of each recipe.
     z : float
         1.96 gives a 95% confidence range.
 
     Returns
     -------
-    float or pandas.Series
-        The score, between 0 and 1 (NaN when n_total is 0).
+    pandas.Series
+        The score of each recipe, between 0 and 1 (NaN when n_total is 0).
     """
     # share of good reviews
     p = n_good / n_total
